@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Nivedha ❤️ Vicky</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI';
+text-align:center;
+background:linear-gradient(to bottom,#ffc0cb,#ff8fab);
+color:white;
+overflow:hidden;
+}
+
+.section{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+h1,h2,h3{
+text-shadow:2px 2px 8px rgba(0,0,0,0.3);
+}
+
+/* buttons */
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:25px;
+cursor:pointer;
+margin:10px;
+}
+
+.yes{background:#ff4d6d;color:white;}
+.no{background:#999;color:white;}
+
+/* photo */
+img{
+width:320px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+transition:0.5s;
+}
+
+/* hearts animation */
+.heart{
+position:absolute;
+color:white;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-100px);}
+100%{transform:translateY(100vh);}
+}
+
+.proposal{
+animation:zoom 2s ease;
+}
+
+@keyframes zoom{
+from{transform:scale(0.5);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="music/song1.mp3" type="audio/mp3">
+</audio>
+
+<!-- START -->
+<div id="start" class="section" style="display:flex;">
+<h1>Nivedha ❤️ Vicky</h1>
+<h2>Do you love me? 💖</h2>
+
+<button class="yes" onclick="startLove()">Yes</button>
+<button class="no" onmouseover="moveNo(this)">No</button>
+</div>
+
+<!-- GALLERY -->
+<div id="gallery" class="section">
+<h1>Our Beautiful Memories 📸</h1>
+
+<img id="slide" src="images/photo1.jpg">
+
+<br><br>
+<button onclick="showProposal()">Next ❤️</button>
+</div>
+
+<!-- PROPOSAL -->
+<div id="proposal" class="section proposal">
+
+<img src="images/photo3.jpg" width="300">
+
+
+<h1>Appu 💖</h1>
+<h2>Will you be my Valentine?</h2>
+<h2>I may not be perfect...</h2>
+<h2>But my love for you is forever 💕</h2>
+<h2>Will you be mine forever?</h2>
+<h3>Forever Yours — Ammu ❤️</h3>
+
+</div>
+
+<script>
+
+/* slideshow images */
+let photos=[
+"images/photo1.jpg",
+"images/photo2.jpg",
+"images/photo3.jpg"
+];
+
+let i=0;
+
+function startLove(){
+document.getElementById("start").style.display="none";
+document.getElementById("gallery").style.display="flex";
+
+document.getElementById("music").play();
+
+/* slideshow */
+setInterval(()=>{
+i=(i+1)%photos.length;
+document.getElementById("slide").src=photos[i];
+},2000);
+
+/* hearts animation */
+setInterval(createHeart,300);
+}
+
+function showProposal(){
+document.getElementById("gallery").style.display="none";
+document.getElementById("proposal").style.display="flex";
+}
+
+function moveNo(btn){
+btn.style.position="absolute";
+btn.style.top=Math.random()*400+"px";
+btn.style.left=Math.random()*700+"px";
+}
+
+/* floating hearts */
+function createHeart(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+20+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),5000);
+}
+
+</script>
+
+</body>
+</html>
